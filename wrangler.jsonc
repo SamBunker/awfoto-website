@@ -5,6 +5,8 @@
   "compatibility_date": "2026-06-09",
   "assets": {
     "directory": "./dist",
+    // worker.js hands everything but /api/contact to env.ASSETS
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   },
   "vars": {
