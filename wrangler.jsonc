@@ -3,6 +3,11 @@
   "name": "awfoto-website",
   "main": "worker.js",
   "compatibility_date": "2026-06-09",
+  // Only the site's own domain serves it. The spare awfoto-website.<sub>.workers.dev
+  // address skipped the zone's security rules; preview links stay on for the
+  // approval cards Mailroom posts.
+  "workers_dev": false,
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     // worker.js hands everything but /api/contact to env.ASSETS
