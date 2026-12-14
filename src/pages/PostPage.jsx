@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getPost, getPostsByCategory, formatDate } from '../content/loader';
 import { getCategory } from '../content/categories';
@@ -13,12 +13,12 @@ const GALLERY_PAGE_SIZE = 18;
 function PostPage() {
   const { category, slug } = useParams();
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const [visibleCount, setVisibleCount] = useState(GALLERY_PAGE_SIZE);
+  // How many gallery images are shown, remembered per post: moving to another post starts at one page again.
+  const [shown, setShown] = useState({ slug, count: GALLERY_PAGE_SIZE });
+  const visibleCount = shown.slug === slug ? shown.count : GALLERY_PAGE_SIZE;
 
   const meta = getCategory(category);
   const post = getPost(category, slug);
-
-  useEffect(() => { setVisibleCount(GALLERY_PAGE_SIZE); }, [slug]);
 
   if (!meta || !post) return <NotFound />;
 
@@ -103,7 +103,7 @@ function PostPage() {
             <div className="post-gallery-load-more">
               <button
                 className="load-more-btn"
-                onClick={() => setVisibleCount(v => Math.min(v + GALLERY_PAGE_SIZE, post.images.length))}
+                onClick={() => setShown({ slug, count: Math.min(visibleCount + GALLERY_PAGE_SIZE, post.images.length) })}
               >
                 Load more images
                 <span className="load-more-remaining">
